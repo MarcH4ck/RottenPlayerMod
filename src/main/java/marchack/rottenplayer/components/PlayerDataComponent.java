@@ -1,8 +1,9 @@
 package marchack.rottenplayer.components;
 
-import dev.onyxstudios.cca.api.v3.component.sync.AutoSyncedComponent;
-import dev.onyxstudios.cca.api.v3.component.tick.ClientTickingComponent;
-import dev.onyxstudios.cca.api.v3.component.tick.ServerTickingComponent;
+import net.minecraft.registry.RegistryWrapper;
+import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
+import org.ladysnake.cca.api.v3.component.tick.ClientTickingComponent;
+import org.ladysnake.cca.api.v3.component.tick.ServerTickingComponent;
 import marchack.rottenplayer.components.initializers.RegisteredComponents;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
@@ -41,14 +42,14 @@ public class PlayerDataComponent implements AutoSyncedComponent, ServerTickingCo
     }
 
     @Override
-    public void readFromNbt(NbtCompound nbtCompound) {
+    public void readFromNbt(NbtCompound nbtCompound, RegistryWrapper.WrapperLookup registryLookup) {
         this.rotlevel = nbtCompound.getFloat("rotlevel");
         this.rotpoints = nbtCompound.getInt("rotpoints");
         this.reboundActive = nbtCompound.getBoolean("reboundActive");
     }
 
     @Override
-    public void writeToNbt(NbtCompound nbtCompound) {
+    public void writeToNbt(NbtCompound nbtCompound, RegistryWrapper.WrapperLookup registryLookup) {
         nbtCompound.putFloat("rotlevel",this.rotlevel);
         nbtCompound.putInt("rotpoints",this.rotpoints);
         if (!this.player.getWorld().isClient()) {
