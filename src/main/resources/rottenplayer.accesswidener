@@ -1,0 +1,25 @@
+accessWidener v2 named
+
+mutable field net/minecraft/client/render/entity/model/BipedEntityModel rightArm Lnet/minecraft/client/model/ModelPart;
+mutable field net/minecraft/client/render/entity/model/BipedEntityModel leftArm Lnet/minecraft/client/model/ModelPart;
+mutable field net/minecraft/client/render/entity/model/BipedEntityModel rightLeg Lnet/minecraft/client/model/ModelPart;
+mutable field net/minecraft/client/render/entity/model/BipedEntityModel leftLeg Lnet/minecraft/client/model/ModelPart;
+mutable field net/minecraft/client/render/entity/model/BipedEntityModel head Lnet/minecraft/client/model/ModelPart;
+mutable field net/minecraft/client/render/entity/model/BipedEntityModel body Lnet/minecraft/client/model/ModelPart;
+
+accessible field net/minecraft/client/render/entity/model/VillagerResemblingModel hatRim Lnet/minecraft/client/model/ModelPart;
+accessible field net/minecraft/client/render/entity/model/VillagerResemblingModel hat Lnet/minecraft/client/model/ModelPart;
+mutable field net/minecraft/client/render/entity/model/VillagerResemblingModel hatRim Lnet/minecraft/client/model/ModelPart;
+mutable field net/minecraft/client/render/entity/model/VillagerResemblingModel hat Lnet/minecraft/client/model/ModelPart;
+mutable field net/minecraft/client/render/entity/model/BipedEntityModel hat Lnet/minecraft/client/model/ModelPart;
+accessible field net/minecraft/client/render/entity/model/VillagerResemblingModel head Lnet/minecraft/client/model/ModelPart;
+mutable field net/minecraft/client/render/entity/model/VillagerResemblingModel head Lnet/minecraft/client/model/ModelPart;
+accessible field net/minecraft/client/render/entity/model/VillagerResemblingModel root Lnet/minecraft/client/model/ModelPart;
+mutable field net/minecraft/client/render/entity/model/VillagerResemblingModel root Lnet/minecraft/client/model/ModelPart;
+
+accessible class net/minecraft/client/render/RenderPhase$Overlay
+accessible class net/minecraft/client/render/RenderPhase$ShaderProgram
+accessible class net/minecraft/client/render/RenderLayer$MultiPhaseParameters
+accessible class net/minecraft/client/render/RenderPhase$Texture
+accessible class net/minecraft/client/render/RenderLayer$MultiPhase
+# Access widener - used to access the protected or final methods/classes/fields and such

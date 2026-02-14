@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "rottenplayer",
+
+  "custom": {
+    "cardinal-components": [
+      "rottenplayer:moris",
+      "rottenplayer:world"
+    ]
+  },
+
+  "version": "${version}",
+
+  "name": "Rotten Player Mod",
+  "description": "Mod that adds a PlayerState that turns Players into moribund skeletons.",
+  "authors": [],
+  "contact": {},
+
+  "license": "All-Rights-Reserved",
+  "icon": "assets/rottenplayer/icon.png",
+
+  "environment": "*",
+  "accessWidener": "rottenplayer.accesswidener",
+  "entrypoints": {
+    "fabric-datagen": ["marchack.rottenplayer.client.RottenplayerDataGenerator"],
+    "client": ["marchack.rottenplayer.client.RottenplayerClient"],
+    "main": ["marchack.rottenplayer.Rottenplayer"],
+    "cardinal-components": [
+      "marchack.rottenplayer.components.initializers.RegisteredComponents"
+    ]
+  },
+
+  "mixins": [
+    "rottenplayer.mixins.json"
+    ,{
+      "config": "rottenplayer.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
