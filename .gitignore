@@ -2,5 +2,6 @@
 /.gradle/
 /build/
 /run/
+/.idea/
 /build/classes/java/client/
 /build/classes/java/main/
