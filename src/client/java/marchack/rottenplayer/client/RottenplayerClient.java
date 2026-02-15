@@ -18,8 +18,8 @@ import net.minecraft.util.Identifier;
 
 public class RottenplayerClient implements ClientModInitializer {
 
-    private static final Identifier NOISE_TEXTURE = new Identifier("rottenplayer","textures/noisesample.png");
-    public static final Identifier SHADER_ID = new Identifier("rottenplayer", "decay");
+    private static final Identifier NOISE_TEXTURE = Identifier.of("rottenplayer","textures/noisesample.png");
+    public static final Identifier SHADER_ID = Identifier.of("rottenplayer", "decay");
     public static ShaderProgram decayShaderProgram;
 
     @Override

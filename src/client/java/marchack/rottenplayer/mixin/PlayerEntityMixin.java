@@ -4,7 +4,9 @@ import com.mojang.authlib.GameProfile;
 import marchack.rottenplayer.ModItems;
 import marchack.rottenplayer.Rottenplayer;
 import marchack.rottenplayer.components.initializers.RegisteredComponents;
+import net.minecraft.component.type.FoodComponent;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.player.HungerManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -27,8 +29,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class PlayerEntityMixin {
 
 
+    @Shadow public abstract HungerManager getHungerManager();
+
     @Inject(method = "eatFood", at = @At("TAIL"))
-    private void rottenplayer$onEatFood(World world, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
+    private void rottenplayer$onEatFood(World world, ItemStack stack, FoodComponent foodComponent, CallbackInfoReturnable<ItemStack> cir) {
+//        this.getHungerManager().eat(foodComponent);
         if (!world.isClient()) {
             PlayerEntity player = (PlayerEntity) (Object) this;
             int i = RegisteredComponents.MORIS.get(player).getRotpoints();
