@@ -161,7 +161,6 @@ public abstract class LivinEntityRendererMixin<T extends LivingEntity, M extends
                     RenderSystem.setShaderTexture(0, identifier); // Setting Sample0 to Player skin texture removes the block atlas from the player skin.
                     VertexConsumer vertexConsumer2 = vertexConsumerProvider.getBuffer(MODIFIED_ALPHA);
                     int l = ColorHelper.Argb.withAlpha(MathHelper.floor(RegisteredComponents.MORIS.get(livingEntity).getRotlevel() * 255.0F), -1);
-                    Rottenplayer.LOGGER.info(String.valueOf(l));
                     this.model.render(matrixStack, vertexConsumer2, i, q, l);
                     VertexConsumer vertexConsumer3 = vertexConsumerProvider.getBuffer(RenderLayer.getEntityDecal(identifier));
                     this.model.render(matrixStack, vertexConsumer3, i, q, -1);
