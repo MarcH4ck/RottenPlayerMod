@@ -1,5 +1,6 @@
 package marchack.rottenplayer.mixin;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import marchack.rottenplayer.Rottenplayer;
 import marchack.rottenplayer.client.RottenplayerClient;
 import marchack.rottenplayer.components.initializers.RegisteredComponents;
@@ -69,6 +70,7 @@ public abstract class LivinEntityRendererMixin<T extends LivingEntity, M extends
                     .program(new RenderPhase.ShaderProgram(() -> RottenplayerClient.decayShaderProgram))
                     .lightmap(RenderPhase.ENABLE_LIGHTMAP)
                     .cull(RenderPhase.DISABLE_CULLING)
+                    .texture(RenderPhase.NO_TEXTURE)
                     .build(true)
     );
 
@@ -156,7 +158,8 @@ public abstract class LivinEntityRendererMixin<T extends LivingEntity, M extends
             if (livingEntity instanceof PlayerEntity) {
                 if (RegisteredComponents.MORIS.get(livingEntity).getRotpoints() > 0) {
                     Identifier identifier = getTexture(livingEntity);
-                    VertexConsumer vertexConsumer2 = vertexConsumerProvider.getBuffer(MODIFIED_ALPHA); // PROBLEMO
+                    RenderSystem.setShaderTexture(0, identifier); // Setting Sample0 to Player skin texture removes the block atlas from the player skin.
+                    VertexConsumer vertexConsumer2 = vertexConsumerProvider.getBuffer(MODIFIED_ALPHA);
                     int l = ColorHelper.Argb.withAlpha(MathHelper.floor(RegisteredComponents.MORIS.get(livingEntity).getRotlevel() * 255.0F), -1);
                     Rottenplayer.LOGGER.info(String.valueOf(l));
                     this.model.render(matrixStack, vertexConsumer2, i, q, l);
