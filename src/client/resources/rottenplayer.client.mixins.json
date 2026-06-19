@@ -13,7 +13,5 @@
     "requireAnnotations": true
   },
   "mixins": [
-    "ServerPlayerEntityMixin",
-    "PlayerEntityMixin"
   ]
 }
