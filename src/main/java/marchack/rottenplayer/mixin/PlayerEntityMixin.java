@@ -28,6 +28,16 @@ public abstract class PlayerEntityMixin {
             float j = RegisteredComponents.MORIS.get(player).getRotlevel();
             int z = RegisteredComponents.WORLD.get(world).getMinimumRotPointsValue();
 
+            if (stack.isOf(ModItems.ROTTEN_STEW)) {
+                if (j <= 1.0F && RegisteredComponents.MORIS.get(player).getRotpoints()%z == 0) {
+                    if (j >= 0.75F && j != 1F) {
+                        RegisteredComponents.MORIS.get(player).setRotlevel(1F); // For the skeleton look
+                    } else {
+                        RegisteredComponents.MORIS.get(player).setRotlevel(0.75F); // For the half dead look
+                    }
+                }
+            }
+
             if (stack.isOf(Items.ROTTEN_FLESH)) {
                 RegisteredComponents.MORIS.get(player).setReboundActive(false);
                 RegisteredComponents.MORIS.get(player).setRotpoints(i + 1);
