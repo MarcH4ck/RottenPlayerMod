@@ -23,7 +23,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import static net.minecraft.client.render.entity.LivingEntityRenderer.getOverlay;
 
-@Debug(export = true)
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extends EntityModel<T>> extends EntityRenderer<T> {
 
