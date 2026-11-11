@@ -29,6 +29,7 @@ import java.util.List;
 import static net.minecraft.client.render.entity.LivingEntityRenderer.getOverlay;
 import static net.minecraft.client.render.entity.LivingEntityRenderer.shouldFlipUpsideDown;
 
+@Deprecated
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivinEntityRendererMixin<T extends LivingEntity, M extends EntityModel<T>> extends EntityRenderer<T> {
 
