@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "rottenplayer:rebound_stew"
+    }
+  ],
+  "result": {
+    "item": "rottenplayer:rotten_stew",
+    "count": 1
+  }
+}

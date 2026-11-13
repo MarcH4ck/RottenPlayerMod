@@ -18,10 +18,10 @@ public class CustomPlayerFeature extends FeatureRenderer<PlayerEntity, PlayerEnt
     private final BipedEntityModel<PlayerEntity> skeletonModel;
     private final VillagerResemblingModel<PlayerEntity> villagerModel;
 
-    private static final Identifier FARMER_HAT = Identifier.of("minecraft","textures/entity/villager/profession/farmer.png");  // Hats just for the looks :>
-    private static final Identifier FISHERMAN_HAT = Identifier.of("minecraft","textures/entity/villager/profession/fisherman.png");
+    private static final Identifier FARMER_HAT = new Identifier("minecraft","textures/entity/villager/profession/farmer.png");  // Hats just for the looks :>
+    private static final Identifier FISHERMAN_HAT = new Identifier("minecraft","textures/entity/villager/profession/fisherman.png");
 
-    private static final Identifier SKELETON_TEXTURE = Identifier.of("minecraft", "textures/entity/skeleton/skeleton.png");
+    public static final Identifier SKELETON_TEXTURE = new Identifier("minecraft", "textures/entity/skeleton/skeleton.png");
 
     public CustomPlayerFeature(FeatureRendererContext<PlayerEntity, PlayerEntityModel<PlayerEntity>> context, EntityModelLoader loader) {
         super(context);
