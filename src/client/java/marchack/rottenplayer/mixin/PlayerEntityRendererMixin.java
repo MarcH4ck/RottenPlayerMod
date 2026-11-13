@@ -2,6 +2,7 @@ package marchack.rottenplayer.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.systems.RenderSystem;
 import marchack.rottenplayer.CustomPlayerFeature;
 import marchack.rottenplayer.Rottenplayer;
 import marchack.rottenplayer.client.RottenplayerClient;
@@ -18,6 +19,8 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.mob.SkeletonEntity;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.ColorHelper;
+import net.minecraft.util.math.MathHelper;
 import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -49,22 +52,23 @@ public class PlayerEntityRendererMixin {
                                           MatrixStack matrices_, VertexConsumerProvider vertexConsumers, int light_, AbstractClientPlayerEntity player, ModelPart arm, ModelPart sleeve)
     {
         if (RegisteredComponents.MORIS.get(player).getRotpoints() > 0) {
-            Identifier identifier = player.getSkinTexture();
+            Identifier identifier = player.getSkinTextures().texture();
 //            VertexConsumer vertexConsumer4 = vertexConsumers.getBuffer(RenderLayer.getEndGateway()); /// Funny endgatewat hand texture
-
+            RenderSystem.setShaderTexture(0, identifier); // Setting Sample0 to Player skin texture removes the block atlas from the player skin.
             VertexConsumer vertexConsumer2 = vertexConsumers.getBuffer(MODIFIED_ALPHA);
+            int l = ColorHelper.Argb.withAlpha(MathHelper.floor(RegisteredComponents.MORIS.get(player).getRotlevel() * 255.0F), -1);
             if (instance == arm) {
-                instance.render(matrices, vertexConsumer2, light, overlay, 1.0F, 1.0F, 1.0F, RegisteredComponents.MORIS.get(player).getRotlevel());
+                instance.render(matrices, vertexConsumer2, light, overlay, l);
             }
             if (instance == sleeve) {
-                instance.render(matrices, vertexConsumer2, light, overlay, 1.0F, 1.0F, 1.0F, RegisteredComponents.MORIS.get(player).getRotlevel());
+                instance.render(matrices, vertexConsumer2, light, overlay, l);
             }
             VertexConsumer vertexConsumer3 = vertexConsumers.getBuffer(RenderLayer.getEntityDecal(identifier));
             if (instance == arm) {
-                instance.render(matrices, vertexConsumer3, light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
+                instance.render(matrices, vertexConsumer3, light, overlay, -1);
             }
             if (instance == sleeve) {
-                instance.render(matrices, vertexConsumer3, light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
+                instance.render(matrices, vertexConsumer3, light, overlay, -1);
             }
 
             matrices.push();

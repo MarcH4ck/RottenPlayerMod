@@ -3,6 +3,7 @@ package marchack.rottenplayer.mixin;
 import marchack.rottenplayer.ModItems;
 import marchack.rottenplayer.Rottenplayer;
 import marchack.rottenplayer.components.initializers.RegisteredComponents;
+import net.minecraft.component.type.FoodComponent;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -19,7 +20,7 @@ public abstract class PlayerEntityMixin {
 
 
     @Inject(method = "eatFood", at = @At("TAIL"))
-    private void rottenplayer$onEatFood(World world, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
+    private void rottenplayer$onEatFood(World world, ItemStack stack, FoodComponent foodComponent, CallbackInfoReturnable<ItemStack> cir) {
 //        Rottenplayer.LOGGER.info("Eated Food !!!!! FFFFFFFFFFFFFFFFFF");
         if (!world.isClient()) {
 //            Rottenplayer.LOGGER.info("Eated BOOO !!!!! BBBBBBBBBBBBBBBBBBB");

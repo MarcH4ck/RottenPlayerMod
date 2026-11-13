@@ -2,6 +2,7 @@ package marchack.rottenplayer.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.systems.RenderSystem;
 import marchack.rottenplayer.client.RottenplayerClient;
 import marchack.rottenplayer.components.initializers.RegisteredComponents;
 import net.minecraft.client.MinecraftClient;
@@ -14,6 +15,8 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.ColorHelper;
+import net.minecraft.util.math.MathHelper;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Mixin;
@@ -55,9 +58,8 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
     }
 
     @WrapOperation(method = "render(Lnet/minecraft/entity/LivingEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",
-    at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/model/EntityModel;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;IIFFFF)V"))
-    private void rottenplayer$onRender(EntityModel instance, MatrixStack matrices, VertexConsumer vertices,
-                                       int light, int overlay, float red, float green, float blue, float alpha, Operation<Void> original,
+    at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/model/EntityModel;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;III)V"))
+    private void rottenplayer$onRender(EntityModel instance, MatrixStack matrices, VertexConsumer vertices, int light, int overlay, int color, Operation<Void> original,
                                        T livingEntity, float f, float g, MatrixStack matrixStack, VertexConsumerProvider vertexConsumerProvider, int i) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         boolean bl = this.isVisible(livingEntity);
@@ -70,15 +72,17 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
             if (livingEntity instanceof PlayerEntity) {
                 if (RegisteredComponents.MORIS.get(livingEntity).getRotpoints() > 0) {
                     Identifier identifier = getTexture(livingEntity);
+                    RenderSystem.setShaderTexture(0, identifier); // Setting Sample0 to Player skin texture removes the block atlas from the player skin.
                     VertexConsumer vertexConsumer2 = vertexConsumerProvider.getBuffer(MODIFIED_ALPHA);
-                    original.call(instance, matrixStack, vertexConsumer2, i, p, 1.0F, 1.0F, 1.0F, RegisteredComponents.MORIS.get(livingEntity).getRotlevel());
+                    int l = ColorHelper.Argb.withAlpha(MathHelper.floor(RegisteredComponents.MORIS.get(livingEntity).getRotlevel() * 255.0F), -1);
+                    original.call(instance, matrixStack, vertexConsumer2, i, p, l);
                     VertexConsumer vertexConsumer3 = vertexConsumerProvider.getBuffer(RenderLayer.getEntityDecal(identifier));
-                    original.call(instance, matrixStack, vertexConsumer3, i, p, 1.0F, 1.0F, 1.0F, 1.0F);
+                    original.call(instance, matrixStack, vertexConsumer3, i, p, -1);
                 } else {
-                    original.call(instance, matrixStack, vertexConsumer, i, p, 1.0F, 1.0F, 1.0F, bl2 ? 0.15F : 1.0F);
+                    original.call(instance, matrixStack, vertexConsumer, i, p, bl2 ? 654311423 : -1);
                 }
             } else {
-                original.call(instance, matrixStack, vertexConsumer, i, p, 1.0F, 1.0F, 1.0F, bl2 ? 0.15F : 1.0F);
+                original.call(instance, matrixStack, vertexConsumer, i, p, bl2 ? 654311423 : -1);
             }
         }
     }
