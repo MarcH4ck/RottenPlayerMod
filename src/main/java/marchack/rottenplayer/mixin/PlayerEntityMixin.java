@@ -20,20 +20,22 @@ public abstract class PlayerEntityMixin {
 
     @Inject(method = "eatFood", at = @At("TAIL"))
     private void rottenplayer$onEatFood(World world, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
-        Rottenplayer.LOGGER.info("Eated Food !!!!! FFFFFFFFFFFFFFFFFF");
+//        Rottenplayer.LOGGER.info("Eated Food !!!!! FFFFFFFFFFFFFFFFFF");
         if (!world.isClient()) {
-            Rottenplayer.LOGGER.info("Eated BOOO !!!!! BBBBBBBBBBBBBBBBBBB");
+//            Rottenplayer.LOGGER.info("Eated BOOO !!!!! BBBBBBBBBBBBBBBBBBB");
             PlayerEntity player = (PlayerEntity) (Object) this;
             int i = RegisteredComponents.MORIS.get(player).getRotpoints();
             float j = RegisteredComponents.MORIS.get(player).getRotlevel();
             int z = RegisteredComponents.WORLD.get(world).getMinimumRotPointsValue();
 
             if (stack.isOf(ModItems.ROTTEN_STEW)) {
-                if (j <= 1.0F && RegisteredComponents.MORIS.get(player).getRotpoints()%z == 0) {
-                    if (j >= 0.75F && j != 1F) {
-                        RegisteredComponents.MORIS.get(player).setRotlevel(1F); // For the skeleton look
-                    } else {
+                if (i == 0) { RegisteredComponents.MORIS.get(player).setRotpoints(6); }
+                if (j < 1F && i%z == 0) {
+                    world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_SKELETON_CONVERTED_TO_STRAY, SoundCategory.PLAYERS, 0.5F, world.random.nextFloat() * 0.1F + 0.2F);
+                    if (j < 0.75F && j != 1F) {
                         RegisteredComponents.MORIS.get(player).setRotlevel(0.75F); // For the half dead look
+                    } else {
+                        RegisteredComponents.MORIS.get(player).setRotlevel(1F); // For the skeleton look
                     }
                 }
             }
@@ -42,14 +44,14 @@ public abstract class PlayerEntityMixin {
                 RegisteredComponents.MORIS.get(player).setReboundActive(false);
                 RegisteredComponents.MORIS.get(player).setRotpoints(i + 1);
                 if (j <= 1.0F && RegisteredComponents.MORIS.get(player).getRotpoints()%z == 0) {
-                    Rottenplayer.LOGGER.info("Change VAlue");
+//                    Rottenplayer.LOGGER.info("Change VAlue");
                     world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_SKELETON_CONVERTED_TO_STRAY, SoundCategory.PLAYERS, 0.5F, world.random.nextFloat() * 0.1F + 0.2F);
                     RegisteredComponents.MORIS.get(player).setRotlevel(j+0.05F);
                 }
             }
 
             if (stack.isOf(ModItems.REBOUND_STEW)) {
-                Rottenplayer.LOGGER.info("REEEEEEEEEEEEREEEEEEEEEEEEEEE");
+//                Rottenplayer.LOGGER.info("REEEEEEEEEEEEREEEEEEEEEEEEEEE");
                 RegisteredComponents.MORIS.get(player).setReboundActive(true);
             }
         }
