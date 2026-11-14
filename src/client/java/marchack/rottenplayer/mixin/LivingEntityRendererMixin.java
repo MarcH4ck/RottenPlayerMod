@@ -2,6 +2,7 @@ package marchack.rottenplayer.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.systems.RenderSystem;
 import marchack.rottenplayer.client.RottenplayerClient;
 import marchack.rottenplayer.components.initializers.RegisteredComponents;
 import net.minecraft.client.MinecraftClient;
@@ -68,10 +69,13 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
             VertexConsumer vertexConsumer = vertexConsumerProvider.getBuffer(renderLayer);
             int p = getOverlay(livingEntity, this.getAnimationCounter(livingEntity, g));
             if (livingEntity instanceof PlayerEntity) {
-                if (RegisteredComponents.MORIS.get(livingEntity).getRotpoints() > 0) {
+                if (RegisteredComponents.MORIS.get(livingEntity).getRotpoints() > 0) { ///  Where the problem starts
                     Identifier identifier = getTexture(livingEntity);
                     VertexConsumer vertexConsumer2 = vertexConsumerProvider.getBuffer(MODIFIED_ALPHA);
                     original.call(instance, matrixStack, vertexConsumer2, i, p, 1.0F, 1.0F, 1.0F, RegisteredComponents.MORIS.get(livingEntity).getRotlevel());
+                    if (vertexConsumerProvider instanceof VertexConsumerProvider.Immediate immediate) { ///  For Immediately Fast
+                        immediate.draw(MODIFIED_ALPHA);
+                    }
                     VertexConsumer vertexConsumer3 = vertexConsumerProvider.getBuffer(RenderLayer.getEntityDecal(identifier));
                     original.call(instance, matrixStack, vertexConsumer3, i, p, 1.0F, 1.0F, 1.0F, 1.0F);
                 } else {

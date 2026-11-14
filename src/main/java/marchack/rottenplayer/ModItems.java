@@ -10,9 +10,9 @@ import net.minecraft.util.Identifier;
 public class ModItems {
 
     public static final Item REBOUND_STEW = Registry.register(Registries.ITEM, new Identifier(Rottenplayer.MOD_ID,"rebound_stew"),
-            new Item(new FabricItemSettings().food(FoodComponents.SUSPICIOUS_STEW).maxCount(1)));
+            new StewItem(new FabricItemSettings().food(FoodComponents.SUSPICIOUS_STEW).maxCount(1)));
     public static final Item ROTTEN_STEW = Registry.register(Registries.ITEM, new Identifier(Rottenplayer.MOD_ID,"rotten_stew"),
-            new Item(new FabricItemSettings().food(FoodComponents.SUSPICIOUS_STEW).maxCount(1)));
+            new StewItem(new FabricItemSettings().food(FoodComponents.SUSPICIOUS_STEW).maxCount(1)));
 
     public static void registerItems() {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK).register(fabricItemGroupEntries -> {

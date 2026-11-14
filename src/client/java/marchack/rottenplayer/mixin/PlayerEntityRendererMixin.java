@@ -59,6 +59,9 @@ public class PlayerEntityRendererMixin {
             if (instance == sleeve) {
                 instance.render(matrices, vertexConsumer2, light, overlay, 1.0F, 1.0F, 1.0F, RegisteredComponents.MORIS.get(player).getRotlevel());
             }
+            if (vertexConsumers instanceof VertexConsumerProvider.Immediate immediate) { ///  For Immediately Fast
+                immediate.draw(MODIFIED_ALPHA);
+            }
             VertexConsumer vertexConsumer3 = vertexConsumers.getBuffer(RenderLayer.getEntityDecal(identifier));
             if (instance == arm) {
                 instance.render(matrices, vertexConsumer3, light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
